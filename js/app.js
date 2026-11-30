@@ -1,5 +1,5 @@
 import { categories, destinations, facilities } from './content.js';
-import { messages } from './i18n.js';
+import { messages } from './i18n.js?v=1.1.1';
 import { art } from './art.js';
 import { resolveRoute, destinationHref, visibleDestinations, clampSpace } from './state.js';
 
