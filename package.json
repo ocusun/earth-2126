@@ -1,0 +1,15 @@
+{
+  "name": "earth-2126",
+  "version": "1.1.0",
+  "private": true,
+  "description": "EARTH 2126 | AI Future Studio — a dependency-free static site",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

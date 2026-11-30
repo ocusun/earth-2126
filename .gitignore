@@ -1,0 +1,16 @@
+node_modules/
+dist/
+work/
+outputs/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# The supplied planning documents and design bible are local references.
+# Review publication rights before explicitly tracking any original materials.
+docs/reference/
+archive/
