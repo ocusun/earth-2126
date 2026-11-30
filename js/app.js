@@ -16,6 +16,7 @@ const localized = value => value?.[language] ?? value?.en ?? '';
 const t = (key, values = {}) => (messages[language][key] ?? messages.en[key] ?? key)
   .replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
 const text = (key, values) => escape(t(key, values));
+const resultsLabel = count => t(count === 1 ? 'resultsOne' : 'results', { count });
 const title = key => t(key).split('<br>').map(escape).join('<br>');
 const primaryDestination = destinations.find(d => d.id === 'abyss');
 const currentFacility = () => facilities[route.id];
@@ -69,7 +70,7 @@ function home() {
       <div class="filters" role="group" aria-label="${text('filterLabel')}">
         ${['all', ...categories].map(key => `<button type="button" data-filter="${key}" aria-pressed="${category === key}" aria-controls="cards">${text(key)}</button>`).join('')}
       </div>
-      <p class="results" id="results" role="status" aria-live="polite" aria-atomic="true">${text('results', { count: visibleDestinations(category).length })}</p>
+      <p class="results" id="results" role="status" aria-live="polite" aria-atomic="true">${escape(resultsLabel(visibleDestinations(category).length))}</p>
       <div class="cards" id="cards">${cards()}</div>
     </section>
     <section class="wrap sectionline" id="vision" aria-labelledby="vision-title">
@@ -196,7 +197,7 @@ app.addEventListener('click', event => {
     category = button.dataset.filter;
     document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === category)));
     document.getElementById('cards').innerHTML = cards();
-    document.getElementById('results').textContent = t('results', { count: visibleDestinations(category).length });
+    document.getElementById('results').textContent = resultsLabel(visibleDestinations(category).length);
     observeImages();
   }
   if (button.dataset.space !== undefined) setSpace(Number(button.dataset.space));
