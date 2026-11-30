@@ -1,6 +1,8 @@
 # EARTH 2126 무료 배포 안내
 
-확인일: 2026-11-30 (Asia/Seoul). `ocusun/earth-2126` 공개 전용 저장소와 관리자 쓰기 권한이 확인되었고, Pages의 Source를 GitHub Actions로 저장했습니다. 소스 업로드와 첫 운영 배포를 진행 중입니다.
+확인일: 2026-11-30 (Asia/Seoul). **소스 업로드와 GitHub Pages 공개 배포를 완료했습니다.** 운영 주소는 [https://ocusun.github.io/earth-2126/](https://ocusun.github.io/earth-2126/)이며, [전용 저장소](https://github.com/ocusun/earth-2126)에서 소스를 볼 수 있습니다. Pages의 Source는 GitHub Actions입니다.
+
+최초 V1.1 소스 commit은 `deef621ab92d6287cbc6b281249193df51d6e416`입니다. [배포 실행 46341525745](https://github.com/ocusun/earth-2126/actions/runs/46341525745)가 성공했고, build 6초·deploy 9초·전체 22초를 기록했습니다. 공개 주소에서 주요 기능과 모바일 화면도 실제 브라우저로 검증했습니다. 검증 범위와 후속 확인은 [QA.md](QA.md)를 따릅니다.
 
 ## 로컬 실행과 빌드
 
@@ -26,19 +28,19 @@ node scripts/serve.mjs --port 4174 --root dist
 
 연결된 GitHub 계정은 `ocusun`입니다. 최초 조회는 404였지만 사용자가 로그인·저장소 생성을 완료한 후 공개 `ocusun/earth-2126`(ID 1477271658), 기본 브랜치 `main`, 관리자 쓰기 권한을 확인했습니다. 다른 저장소는 변경하지 않았습니다.
 
-1. GitHub에서 정확히 `ocusun/earth-2126`을 확인합니다. 기존 저장소가 있으면 해당 저장소에 대한 접근 권한을 연결합니다. 없으면 전용 저장소를 생성합니다.
-2. GitHub Free에서 무료 Pages를 사용하려면 저장소를 공개로 생성합니다. 기획서와 디자인 바이블 등 원본 자료는 권한 검토 후 공개합니다. 기본 `.gitignore`는 `docs/reference/`를 제외합니다.
-3. 이 프로젝트 폴더에는 `main` 브랜치의 독립 Git 저장소를 초기화하고 `origin`을 `https://github.com/ocusun/earth-2126.git`으로 설정했습니다. 이는 연결 대상 설정이며 원격 접근 성공을 뜻하지 않습니다. 다시 초기화하거나 remote를 덮어쓰지 않습니다.
-4. 최초 게시 전에 `git status`, `git diff --cached`로 포함 파일을 검토합니다. `docs/reference/`, 비밀정보, 대용량 제작 원본이 포함되지 않았는지 확인합니다.
+1. 원격 변경 대상은 정확히 `ocusun/earth-2126`입니다. 해당 공개 전용 저장소를 만들고 관리자 쓰기 권한을 확인했습니다.
+2. 무료 Pages를 위해 공개 저장소를 사용합니다. 기본 `.gitignore`는 원본 자료인 `docs/reference/`와 `archive/`를 제외하며, 이 자료는 공개 소스와 게시 산출물에 포함하지 않았습니다.
+3. 로컬 프로젝트는 `main` 브랜치와 `origin=https://github.com/ocusun/earth-2126.git`을 사용합니다. 원격 저장소를 다시 생성하거나 remote를 덮어쓰지 않습니다.
+4. 다음 변경을 올릴 때에도 `git status`, `git diff --cached`로 포함 파일을 검토합니다. 비밀정보와 대용량 제작 원본은 커밋하지 않습니다.
 
-이미 실행한 로컬 준비는 `git init -b main`과 origin 등록입니다. 아래의 첫 조회 명령으로 대상을 확인한 뒤, 저장소 생성·접근 가능 상태에서 나머지 명령을 실행합니다. commit과 push는 아직 실행하지 않았습니다.
+V1.1 소스는 실제 `main`에 반영되어 있습니다. 다음 변경을 로컬 Git으로 반영할 때는 먼저 origin과 원격 변경을 확인하고 사용합니다.
 
 ```powershell
 git remote -v
 git add .
 git diff --cached --stat
 git diff --cached
-git commit -m "Prepare EARTH 2126 static site and Pages deployment"
+git commit -m "Update EARTH 2126 static site"
 git push -u origin main
 ```
 
@@ -46,13 +48,13 @@ git push -u origin main
 
 ## GitHub Actions 배포
 
-저장소의 **Settings → Pages → Build and deployment → Source → GitHub Actions**를 선택합니다. 준비된 `.github/workflows/pages.yml`은 `main` push와 수동 실행을 지원합니다. 두 작업 모두 `github.repository == 'ocusun/earth-2126'`인 경우에만 실행됩니다.
+저장소의 **Settings → Pages → Build and deployment → Source → GitHub Actions** 설정을 완료했습니다. `.github/workflows/pages.yml`은 `main`의 사이트 소스 변경과 수동 실행을 지원합니다. 두 작업 모두 `github.repository == 'ocusun/earth-2126'`인 경우에만 실행됩니다. 경로 필터가 있어 README와 `docs/`만 바뀌는 커밋은 사이트를 다시 빌드하지 않습니다.
 
 표준 `ubuntu-latest` runner에서 외부 의존성 설치 없이 검사와 빌드를 수행하고, `dist/`만 Pages 아티팩트로 업로드합니다. 일반 빌드 권한은 `contents: read`이며 배포 작업에만 `pages: write`, `id-token: write`를 부여합니다. 별도 개인 액세스 토큰은 필요하지 않습니다. `github-pages` 환경은 `main`만 배포하도록 보호 규칙을 지정하는 것이 좋습니다.
 
-기본 배포 예정 주소는 **https://ocusun.github.io/earth-2126/** 입니다. 실제 배포 성공으로 확인된 주소는 아닙니다. 사이트는 `/earth-2126/` 하위 경로를 고려해 상대 자산 경로와 hash 내비게이션을 사용합니다.
+확인된 공개 주소는 **[https://ocusun.github.io/earth-2126/](https://ocusun.github.io/earth-2126/)** 입니다. 사이트는 `/earth-2126/` 하위 경로를 고려해 상대 자산 경로와 hash 내비게이션을 사용합니다. 공개 URL에서 두 언어, 필터, THE ABYSS 투어, 주요 경로·포커스·새로고침, 모바일 메뉴를 확인했고 브라우저 콘솔 오류·경고는 없었습니다.
 
-첫 실행 후 Actions에서 `build`, `deploy` 성공과 Pages가 반환한 주소를 확인합니다. 해당 주소에서 영·한 전환, 새로고침, THE ABYSS 투어, 모바일 메뉴, 이미지, 키보드 탐색 및 네트워크 오류를 다시 확인합니다. 실패한 실행을 해결하지 않은 채 배포 완료로 기록하지 않습니다.
+앞으로 배포할 때도 Actions의 `build`, `deploy` 성공과 반환 주소를 확인하고 변경된 사용자 흐름을 운영 주소에서 재검증합니다. 최초 실행에는 GitHub 공식 action의 Node20 폐기 관련 호환 경고 2건이 있었으나 빌드와 배포는 성공했습니다. 사이트 콘솔 오류와는 별개이며, 공식 action의 후속 호환 버전 확인을 유지보수 항목으로 남깁니다.
 
 ## 브랜치 배포를 선택하는 경우
 

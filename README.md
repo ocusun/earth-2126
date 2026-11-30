@@ -1,6 +1,8 @@
 # EARTH 2126 | AI Future Studio
 
-2126년 인류가 살아보고 싶은 미래를 탐험하는 정적 한영 웹사이트입니다. V1.1은 V1.0의 네이비·샴페인 골드 디자인과 THE ABYSS 세계관을 유지하면서 시설 데이터, 번역, 화면, 경로를 분리한 개발 버전입니다.
+2126년 인류가 살아보고 싶은 미래를 탐험하는 정적 한영 웹사이트입니다. V1.1은 V1.0의 네이비·샴페인 골드 디자인과 THE ABYSS 세계관을 유지하면서 시설 데이터, 번역, 화면, 경로를 분리한 공개 버전입니다.
+
+[공개 웹사이트](https://ocusun.github.io/earth-2126/) · [전용 GitHub 저장소](https://github.com/ocusun/earth-2126)
 
 THE ABYSS의 외관 콘셉트, 다섯 공간의 설명·개념도, Technology Lab을 제공합니다. 다른 여섯 시설은 기획 중입니다. 내부 렌더, 영상, 음악, 3D, 예약, 계정, AI 안내원은 아직 제공하지 않습니다.
 
@@ -42,12 +44,15 @@ node scripts/serve.mjs --root dist --port 4180
 | 알 수 없는 경로의 복귀 화면 | 구현 |
 | Node 자동 검사 11개·정적 빌드 | 통과 |
 | 산출물 HTTP 응답 검사 14개 | 통과, 실제 브라우저 검증은 별도 |
-| 로컬 서버·Pages workflow | 준비 |
-| 로컬 Git `main`·전용 `origin` URL | 설정, commit·push 미실행 |
-| 실제 브라우저 검증 | 미완료: 현재 CUA에서 로컬 HTTP 접속이 시간 초과되고 파일 URL은 정책상 열리지 않음 |
-| 원격 저장소·GitHub Pages 공개 | 공개 전용 저장소 연결과 Pages Actions 설정 확인, 소스 업로드·첫 배포 진행 중 |
+| 로컬 서버·Pages workflow | 구현, 실제 Actions 검사·빌드·배포 성공 |
+| 전용 GitHub 저장소 | `ocusun/earth-2126`에 소스 업로드 완료 |
+| 운영 사이트의 실제 브라우저 검증 | 주요 탐험·한영·투어·키보드·경로 복구 확인, 콘솔 오류·경고 없음 |
+| 반응형 화면 확인 | 320·375·390·768·1440px 가로 넘침 없음, 전체 메뉴 표시 확인 |
+| GitHub Pages 공개 | 완료: https://ocusun.github.io/earth-2126/ |
 
-구현 상태와 검증 통과를 구분합니다. 최종 실행 결과와 미검증 항목은 [QA 기록](docs/QA.md)을 따릅니다. 첫 배포 성공을 확인할 때까지 `https://ocusun.github.io/earth-2126/`는 예정 주소입니다.
+최초 공개 소스 커밋은 `deef621ab92d6287cbc6b281249193df51d6e416`이며, [최초 Pages 실행](https://github.com/ocusun/earth-2126/actions/runs/46341525745)이 성공했습니다. 운영 사이트에서 발견한 영어 단수 문구와 이전 모듈이 캐시에 남는 문제도 수정했습니다. 최종 코드 `823a06f02b6d0c0e11d82917ed51a54f82586a91`의 [배포 실행](https://github.com/ocusun/earth-2126/actions/runs/46384608466)이 26초에 성공했고, 실제 화면의 `1 destination` 표기와 콘솔 오류·경고 없음을 재확인했습니다.
+
+초기의 로컬 HTTP 접속 시간 초과와 파일 URL 정책 제한은 이전 시도 이력이며, 이후 공개 HTTPS 사이트에서 실제 브라우저 검증을 진행했습니다. 스크린리더 실사용, 200% 확대, 저장소 차단, 느린 네트워크·이미지 실패, 모션 감소와 Lighthouse 점수는 아직 검증하지 않았습니다. 최종 실행 결과와 미검증 범위는 [QA 기록](docs/QA.md)을 따릅니다.
 
 ## 문서
 
